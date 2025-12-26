@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs / outputs
+logs/
+lightning_logs/
+*.ckpt
+*.pt
+
+# OS
+.DS_Store

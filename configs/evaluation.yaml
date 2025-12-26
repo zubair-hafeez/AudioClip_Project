@@ -1,0 +1,14 @@
+audio_classifier:
+  dataset:
+    audio_mnist_path: Dataset/
+    reshape_dimensions:
+    - 2
+    - 128
+    - 125
+    train_split: 0.7
+    val_split: 0.15
+  evaluation:
+    batch_size: 64
+  model:
+    classifier_path: models/audio_classifier.pt
+    learning_rate: 0.001

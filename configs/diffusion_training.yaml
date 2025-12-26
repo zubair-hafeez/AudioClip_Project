@@ -1,0 +1,67 @@
+audio_dataset:
+  audio_mnist_path: ./Dataset/Data/
+  reshape_dimensions:
+  - 2
+  - 128
+  - 125
+  train_split: 0.7
+  val_split: 0.15
+diffusion_config_1d:
+  d_model: 128
+  dim_feedforward: 1024
+  dropout: 0.1
+  max_seq_len: 512
+  n_head: 8
+  n_layer: 6
+  num_timesteps: 1000
+  schedule_type: cosine
+  vocab_size: 512
+diffusion_config_2d:
+  d_model: 128
+  dim_feedforward: 1024
+  dropout: 0.1
+  max_seq_len: 352
+  n_head: 8
+  n_layer: 6
+  num_timesteps: 1000
+  schedule_type: cosine
+  vocab_size: 512
+torchsig_dataset:
+  iq_samples: 1024
+  mod_classes:
+  - 4ask
+  - 8pam
+  - 16psk
+  - 32qam_cross
+  - 2fsk
+  - ofdm-256
+  samples_per_class: 1000
+training:
+  batch_size: 32
+  beta1: 0.9
+  beta2: 0.99
+  epochs: 200
+  learning_rate: 0.0001
+  num_gpus: 1
+  num_workers: 4
+  weight_decay: 0.0
+vqvae_1d:
+  cl_coeff: 0.0001
+  codebook_dim: 128
+  codebook_slots: 512
+  hidden_dim: 128
+  in_feat_dim: 2
+  kl_coeff: 0.001
+  num_res_blocks: 2
+  out_feat_dim: 2
+vqvae_1d_path: models/vqvae_1d_best.pt
+vqvae_2d:
+  cl_coeff: 0.0001
+  codebook_dim: 256
+  codebook_slots: 512
+  hidden_dim: 256
+  in_feat_dim: 2
+  kl_coeff: 0.001
+  num_res_blocks: 2
+  out_feat_dim: 2
+vqvae_2d_path: models/trained_vqvae.pt
